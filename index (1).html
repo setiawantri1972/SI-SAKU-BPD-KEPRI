@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SI-SAKU BPD KEPRI | Portal Digital & Tata Kelola Hibrida 2026</title>
+  <style>
+    :root {
+      --navy: #0f294a;
+      --teal: #0b5345;
+      --gold: #c8961e;
+      --gold-bg: #fdf8eb;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbe4ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #163b6b 65%, var(--teal) 100%);
+      color: #fff;
+      padding: 20px 24px 16px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .instansi {
+      font-size: 11px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #f6d57e;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin: 2px 0;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .motto {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-style: italic;
+      background: rgba(255,255,255,0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #fde68a;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-top {
+      display: inline-block;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-gold:hover { background: #eab308; }
+    .btn-outline {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.22); }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.05);
+    }
+    .nav-tabs {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tab-btn:hover { background: #e8f0fe; border-color: #93c5fd; }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 2px 5px rgba(15, 41, 74, 0.2);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.04);
+    }
+    .card h2 {
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .card h3 {
+      font-size: 15px;
+      color: var(--teal);
+      margin: 14px 0 6px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat-box.gold { border-top-color: var(--gold); }
+    .stat-box.teal { border-top-color: var(--teal); }
+    .stat-num { font-size: 24px; font-weight: 800; color: var(--navy); }
+    .stat-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .qr-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      background: #fafcff;
+    }
+    .qr-card.web { border-color: #99f6e4; background: #f0fdfa; }
+    .qr-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .qr-card.web .qr-badge { background: var(--teal); }
+    .qr-box-wrap {
+      width: 196px;
+      height: 196px;
+      margin: 10px auto;
+      padding: 10px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+    .qr-box-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .qr-url {
+      font-size: 11.5px;
+      color: var(--muted);
+      word-break: break-all;
+      margin: 8px 0 12px;
+      background: #fff;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .btn-link {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 7px;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .qr-card.web .btn-link { background: var(--teal); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eff4fa; color: var(--navy); font-weight: 700; }
+    tr:nth-child(even) td { background: #fafcff; }
+    .alert-box {
+      background: var(--gold-bg);
+      border-left: 4px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+    ul.clean-list { padding-left: 20px; margin: 8px 0; }
+    ul.clean-list li { margin-bottom: 6px; font-size: 13.5px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    pre.output-doc {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      white-space: pre-wrap;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+    .btn-action {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 6px;
+      margin-top: 6px;
+    }
+    .btn-action.green { background: var(--teal); }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 12.5px;
+      border-top: 4px solid var(--gold);
+    }
+    footer a { color: #fde68a; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="instansi">Pemerintah Provinsi Kepulauan Riau &bull; Dinas PMD Dukcapil</div>
+      <h1>SI-SAKU BPD KEPRI</h1>
+      <div class="subtitle">Sistem Informasi dan Sarana Acuan Kerja Utama Badan Permusyawaratan Desa Kepulauan Riau</div>
+      <div class="motto">&ldquo;Berpancang Amanah, Bersauh Marwah&rdquo; &bull; Inisiator: Ir. H. Tri Setiawan HS, M.Si (2026)</div>
+    </div>
+    <div class="header-actions">
+      <a class="btn-top btn-gold" href="https://drive.google.com/drive/folders/1DWKXjRw6xQs1zNo_TdWXpsukdEH9I14m?usp=sharing" target="_blank" rel="noopener">Folder Repositori Google Drive &#8599;</a>
+      <a class="btn-top btn-outline" href="https://setiawantri1972.github.io/SI-SAKU-BPD-KEPRI/" target="_blank" rel="noopener">Tautan Website Publik &#8599;</a>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab('beranda', this)">1. Beranda &amp; QR Code</button>
+    <button class="tab-btn" onclick="openTab('hibrida', this)">2. Tata Kelola Hibrida</button>
+    <button class="tab-btn" onclick="openTab('indikator22', this)">3. 22 Indikator Utama</button>
+    <button class="tab-btn" onclick="openTab('bab1', this)">4. Bab I: Kelembagaan</button>
+    <button class="tab-btn" onclick="openTab('bab2', this)">5. Bab II: Legislasi Perdes</button>
+    <button class="tab-btn" onclick="openTab('bab3', this)">6. Bab III: Aspirasi &amp; Musdes</button>
+    <button class="tab-btn" onclick="openTab('bab4', this)">7. Bab IV: Pengawasan Kades</button>
+    <button class="tab-btn" onclick="openTab('bab5', this)">8. Bab V: 10 Buku Wajib</button>
+    <button class="tab-btn" onclick="openTab('bab6', this)">9. Bab VI: Keputusan BPD</button>
+    <button class="tab-btn" onclick="openTab('datadesa', this)">10. Data Desa &amp; Purna Tugas</button>
+    <button class="tab-btn" onclick="openTab('ikm', this)">11. Survei IKM</button>
+    <button class="tab-btn" onclick="openTab('dokumen', this)">12. Pusat Laporan &amp; SOP</button>
+  </div>
+</nav>
+
+<main>
+  <!-- TAB 1: BERANDA & QR CODE -->
+  <section id="beranda" class="tab-content active">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num">275 Desa</div>
+        <div class="stat-label">61 Kecamatan pada 5 Kabupaten</div>
+      </div>
+      <div class="stat-box teal">
+        <div class="stat-num">2.892 Aparatur</div>
+        <div class="stat-label">275 Kades &amp; 2.617 Perangkat Desa</div>
+      </div>
+      <div class="stat-box gold">
+        <div class="stat-num">8 Tahun</div>
+        <div class="stat-label">Masa Jabatan BPD (UU No. 3/2024)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">91,60 (A)</div>
+        <div class="stat-label">Capaian Indeks Kepuasan Masyarakat</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Akses Cepat QR Code Portal Website 12 Menu &amp; Repositori Google Drive</h2>
+      <p style="font-size:13.5px; margin-bottom:10px;">
+        Pindai salah satu kode QR di bawah ini menggunakan kamera ponsel pintar untuk langsung membuka <strong>Portal Website 12 Menu</strong> maupun mengunduh paket berkas siap sunting (<strong>.docx / .xlsx / PDF</strong>) secara luring (<em>Download Once, Use Offline</em>).
+      </p>
+      <div class="qr-grid">
+        <div class="qr-card web">
+          <span class="qr-badge">QR CODE 1 &bull; PORTAL WEBSITE 12 MENU</span>
+          <h3>Akses Langsung Aplikasi Web</h3>
+          <div id="qrWebBox" class="qr-box-wrap"></div>
+          <div class="qr-url">https://setiawantri1972.github.io/SI-SAKU-BPD-KEPRI/</div>
+          <a class="btn-link" href="https://setiawantri1972.github.io/SI-SAKU-BPD-KEPRI/" target="_blank" rel="noopener">Buka Portal Website &#8599;</a>
+        </div>
+        <div class="qr-card">
+          <span class="qr-badge">QR CODE 2 &bull; REPOSITORI BERKAS (.DOCX / .XLSX / PDF)</span>
+          <h3>Unduh Templat &amp; Buku Saku</h3>
+          <div id="qrDriveBox" class="qr-box-wrap"></div>
+          <div class="qr-url">https://drive.google.com/drive/folders/1DWKXjRw6xQs1zNo_TdWXpsukdEH9I14m?usp=sharing</div>
+          <a class="btn-link" href="https://drive.google.com/drive/folders/1DWKXjRw6xQs1zNo_TdWXpsukdEH9I14m?usp=sharing" target="_blank" rel="noopener">Buka Folder Google Drive &#8599;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ringkasan Sistematika Buku Saku SI-SAKU BPD KEPRI (Ukuran A5)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:12%;">Bagian</th>
+            <th style="width:45%;">Pokok Bahasan Utama</th>
+            <th>Keluaran Operasional bagi BPD</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>BAB I</strong></td><td>Kedudukan, Susunan, Masa Jabatan (UU No. 3/2024), Hak, dan Kewajiban BPD</td><td>Pemahaman struktur pimpinan/bidang, masa jabatan 8 tahun (maks. 2 periode), serta larangan rangkap jabatan.</td></tr>
+          <tr><td><strong>BAB II</strong></td><td>Tata Cara Pembahasan dan Penyepakatan Peraturan Desa (Fungsi Legislasi)</td><td>Alur 5 tahap Ranperdes, Berita Acara Kesepakatan Bersama, dan pengawalan tenggat Perdes APBDesa Oktober.</td></tr>
+          <tr><td><strong>BAB III</strong></td><td>Mekanisme Penjaringan dan Penyaluran Aspirasi Masyarakat Desa</td><td>SOP 4 tahap pengelolaan aspirasi warga dan penyelenggaraan Musyawarah Desa (Musdes) strategis.</td></tr>
+          <tr><td><strong>BAB IV</strong></td><td>Instrumen dan Daftar Periksa (Checklist) Pengawasan Kinerja Kades &amp; APBDesa</td><td>Checklist berkala (RKPDesa, APBDesa, BLT-DD, BUMDesa/Aset, LKPPD) dan Laporan Kinerja BPD Tahunan.</td></tr>
+          <tr><td><strong>BAB V</strong></td><td>Tertib Administrasi dan Templat Baku 10 Buku Administrasi BPD</td><td>Format baku 10 buku wajib (Pasal 63 Permendagri 110/2016) beserta Buku Notulen dan Keputusan BPD.</td></tr>
+          <tr><td><strong>BAB VI</strong></td><td>Format Keputusan BPD, Berita Acara Kesepakatan, dan Kanal Layanan Digital</td><td>Generator cepat Keputusan BPD dan integrasi repositori awan (<em>cloud</em>) via pemindaian QR Code.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2: TATA KELOLA HIBRIDA -->
+  <section id="hibrida" class="tab-content">
+    <div class="card">
+      <h2>Konsep Tata Kelola Hibrida (Luring &amp; Daring) Wilayah Kepulauan</h2>
+      <p style="font-size:13.5px;">
+        <strong>Tata kelola hibrida</strong> adalah sistem pengelolaan, pembinaan, dan pemeliharaan layanan administrasi BPD yang memadukan mekanisme fisik/luring (<em>offline</em>) di 275 desa kepulauan dengan pengendalian serta pembaruan berbasis digital/awan (<em>cloud</em>) secara terpusat di tingkat provinsi.
+      </p>
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="alert-box" style="margin:0;">
+          <strong>1. Moda Luring (Offline) di Tingkat Desa</strong><br />
+          Pengurus BPD menggunakan <strong>Buku Saku Cetak A5</strong> dan templat dokumen yang sudah diunduh sebelumnya ke komputer/ponsel sehingga rapat musyawarah desa, pengawasan, dan pencatatan 10 buku administrasi tetap berjalan lancar tanpa bergantung sinyal internet harian.
+        </div>
+        <div class="alert-box" style="margin:0; background:#f0fdfa; border-left-color:var(--teal);">
+          <strong>2. Moda Daring (Cloud) Terpusat di Provinsi</strong><br />
+          Dinas PMD Dukcapil Provinsi Kepulauan Riau mengelola satu pusat data (<em>master repository</em>) di Google Drive terhubung <strong>QR Code permanen</strong> sehingga pembaruan regulasi dilakukan dinamis tanpa perlu mencetak ulang buku secara massal.
+        </div>
+      </div>
+
+      <h3>Tiga Pilar Nilai Utama Tata Kelola Hibrida</h3>
+      <ul class="clean-list">
+        <li><strong>Download Once, Use Offline (Unduh Satu Kali):</strong> Perangkat desa memindai QR Code satu kali saat berada di titik bersinyal (kantor kecamatan/kabupaten), mengunduh seluruh format baku, lalu mengerjakannya secara luring di pulau masing-masing.</li>
+        <li><strong>Dynamic Updating (Pembaruan Dinamis Tanpa Cetak Ulang):</strong> Tautan QR Code pada buku fisik bersifat permanen, sementara isi folder digital di baliknya diperbarui sewaktu-waktu ketika regulasi berubah.</li>
+        <li><strong>Efisiensi Anggaran &amp; Replikasi Mudah:</strong> Bebas biaya sewa server aplikasi berat, namun seluruh 275 desa memperoleh standar tata naskah administrasi yang seragam.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 3: 22 INDIKATOR UTAMA -->
+  <section id="indikator22" class="tab-content">
+    <div class="card">
+      <h2>Matriks Pemenuhan 22 Indikator Utama Indeks Inovasi Daerah (IID)</h2>
+      <div style="margin-bottom:12px;">
+        <label for="searchIndikator">Cari Indikator atau Bukti Dukung:</label>
+        <input type="text" id="searchIndikator" onkeyup="filterIndikator()" placeholder="Ketik kata kunci, misalnya: regulasi, kecepatan, replikasi, IKM, SOP, proses bisnis..." />
+      </div>
+      <table id="tabelIndikator">
+        <thead>
+          <tr>
+            <th style="width:6%;">No.</th>
+            <th style="width:28%;">Nama Indikator</th>
+            <th style="width:36%;">Uraian Pemenuhan SI-SAKU BPD KEPRI</th>
+            <th style="width:30%;">Dokumen Bukti Dukung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Regulasi Inovasi Daerah</strong></td><td>Ditetapkan melalui SK Kepala Dinas PMD Dukcapil Provinsi Kepulauan Riau tentang Tim Pengelola &amp; Penerapan Inovasi SI-SAKU BPD KEPRI Tahun 2026.</td><td>SK Kepala Dinas / Keputusan Tim Inovasi Daerah.</td></tr>
+          <tr><td>2</td><td><strong>Ketersediaan SDM Terhadap Inovasi</strong></td><td>Didukung pejabat fungsional/struktural penggerak swadaya masyarakat dan operator IT di tingkat provinsi serta admin kabupaten/desa.</td><td>SK Tim Pengelola &amp; Daftar Pembagian Tugas SDM.</td></tr>
+          <tr><td>3</td><td><strong>Dukungan Anggaran</strong></td><td>Terintegrasi dalam DPA Dinas PMD Dukcapil Provinsi Kepri (subkegiatan fasilitasi pemerintahan desa) serta dukungan operasional BPD dalam APBDesa.</td><td>Dokumen Pelaksanaan Anggaran (DPA) &amp; RKA terkait.</td></tr>
+          <tr><td>4</td><td><strong>Alat Kerja / Penggunaan IT</strong></td><td>Memanfaatkan ekosistem hibrida: Buku Saku Cetak A5, Portal Web 12 Menu GitHub Pages, Repositori Cloud Google Drive, dan QR Code aktif.</td><td>Tautan Portal Web, QR Code, dan Tangkapan Layar Sistem.</td></tr>
+          <tr><td>5</td><td><strong>Bimtek Inovasi</strong></td><td>Sosialisasi dan bimbingan teknis pemanfaatan buku saku digital/cetak serta pengisian 10 buku administrasi bagi pengurus BPD lintas kabupaten.</td><td>Undangan, Daftar Hadir, Notulen, dan Foto Kegiatan.</td></tr>
+          <tr><td>6</td><td><strong>Program &amp; Kegiatan Perangkat Daerah</strong></td><td>Tertuang dalam Renja Dinas PMD Dukcapil Provinsi Kepulauan Riau Tahun 2026 pada program penataan dan pembinaan pemerintahan desa.</td><td>Kutipan Dokumen Renstra / Renja Perangkat Daerah.</td></tr>
+          <tr><td>7</td><td><strong>Keterlibatan Aktor Inovasi</strong></td><td>Melibatkan 4 jenjang aktor: DPMD Dukcapil Provinsi, DPMD 5 Kabupaten, 61 Kecamatan, serta Pimpinan/Anggota/Sekretariat BPD di 275 Desa.</td><td>Matriks Keterlibatan Aktor &amp; Peta Proses Bisnis.</td></tr>
+          <tr><td>8</td><td><strong>Pelaksana Inovasi Daerah</strong></td><td>Ditetapkan secara resmi oleh Kepala Dinas PMD Dukcapil Provinsi Kepulauan Riau dengan penanggung jawab dan inisiator jelas.</td><td>SK Penetapan Pelaksana Inovasi Daerah.</td></tr>
+          <tr><td>9</td><td><strong>Jejaring Inovasi</strong></td><td>Sinergi pembinaan lintas jenjang antara Pemerintah Provinsi Kepulauan Riau, 5 Pemerintah Kabupaten, Kecamatan, dan asosiasi/pengurus BPD.</td><td>Berita Acara Koordinasi / Surat Komitmen Sinergi.</td></tr>
+          <tr><td>10</td><td><strong>Sosialisasi Inovasi Daerah</strong></td><td>Diseminasi melalui Poster Sosialisasi A4, Kartu Saku QR Code A6, grup komunikasi BPD, dan portal website publik.</td><td>Poster Sosialisasi A4, Kartu QR A6, dan Dokumentasi.</td></tr>
+          <tr><td>11</td><td><strong>Pedoman Teknis</strong></td><td>Tersedia lengkap dalam Buku Saku Digital &amp; Cetak ukuran A5 (Bab I–VI) serta Pedoman Pelaksanaan Tata Kelola Hibrida.</td><td>PDF Buku Saku A5 &amp; Pedoman Tata Kelola Hibrida.</td></tr>
+          <tr><td>12</td><td><strong>Kemudahan Informasi Layanan</strong></td><td>Informasi regulasi (UU 3/2024 &amp; Permendagri 110/2016) terangkum praktis dalam buku saku A5, portal 12 menu, dan kanal konsultasi.</td><td>Dokumen Penjelasan Kemudahan Informasi Layanan.</td></tr>
+          <tr><td>13</td><td><strong>Kemudahan Proses Inovasi</strong></td><td>Mekanisme <em>Download Once, Use Offline</em> dan templat siap sunting memangkas waktu penyiapan administrasi dari berhari-hari menjadi &le; 30 menit.</td><td>Dokumen Analisis Kemudahan Proses Inovasi.</td></tr>
+          <tr><td>14</td><td><strong>Penyelesaian Layanan Pengaduan</strong></td><td>Tersedia 2 jalur penanganan (Buku Data Aspirasi Masyarakat Desa &amp; Kanal Konsultasi Digital Provinsi) dengan SLA 1–3 hari kerja.</td><td>SOP Penyelesaian Pengaduan &amp; Log Rekapitulasi.</td></tr>
+          <tr><td>15</td><td><strong>Layanan Terintegrasi</strong></td><td>Mengintegrasikan acuan hukum, alur legislasi Perdes, SOP aspirasi, checklist pengawasan, dan 10 buku wajib BPD dalam satu QR Code.</td><td>Arsitektur Portal 12 Menu &amp; Repositori Terpadu.</td></tr>
+          <tr><td>16</td><td><strong>Replikasi</strong></td><td>Mudah direplikasi di seluruh 5 kabupaten (275 desa) karena berbiaya rendah tanpa sewa server dan templat modular siap pakai.</td><td>Surat Pernyataan Replikasi Kabupaten &amp; Desa.</td></tr>
+          <tr><td>17</td><td><strong>Kecepatan Penciptaan Inovasi</strong></td><td>Dirancang, dibangun, diuji coba, dan siap diterapkan secara penuh dalam rentang waktu singkat (&lt; 1 bulan / 4 minggu kerja).</td><td>Lini Masa (Timeline) Penciptaan Inovasi &amp; Bukti Uji Coba.</td></tr>
+          <tr><td>18</td><td><strong>Kemanfaatan Inovasi</strong></td><td>Meningkatkan ketertiban administrasi 10 buku wajib BPD dan keselarasan pelaksanaan fungsi BPD pada 275 desa kepulauan.</td><td>Laporan Kemanfaatan Inovasi &amp; Data Penerima Manfaat.</td></tr>
+          <tr><td>19</td><td><strong>Monitoring dan Evaluasi</strong></td><td>Dilaksanakan berkala melalui 6 langkah monev dan instrumen checklist verifikasi lapangan lintas kabupaten/kecamatan.</td><td>Dokumen Langkah Monev &amp; Hasil Verifikasi Lapangan.</td></tr>
+          <tr><td>20</td><td><strong>Kualitas Inovasi Daerah</strong></td><td>Didukung dokumentasi visual penerapan nyata, portal web interaktif, dan testimoni pengurus BPD dari wilayah kepulauan.</td><td>Video Dokumentasi / Tangkapan Layar Portal &amp; Bukti Nyata.</td></tr>
+          <tr><td>21</td><td><strong>Peta Proses Bisnis (Probis)</strong></td><td>Memetakan transformasi proses bisnis <em>As-Is</em> vs <em>To-Be</em> serta diagram alur lintas 4 aktor (<em>Swimlane Flowchart</em>) secara terstandar.</td><td>Dokumen Peta Proses Bisnis (Probis) End-to-End.</td></tr>
+          <tr><td>22</td><td><strong>Survei Kepuasan Pengguna (IKM)</strong></td><td>Evaluasi kepada 45 responden pengurus BPD di 5 kabupaten memperoleh nilai <strong>IKM Konversi 91,60 (Mutu A / Sangat Baik)</strong>.</td><td>Laporan Rekapitulasi Survei IKM &amp; Tabulasi Data.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 4: BAB I -->
+  <section id="bab1" class="tab-content">
+    <div class="card">
+      <h2>Bab I: Kedudukan, Susunan, dan Keanggotaan BPD</h2>
+      <p style="font-size:13.5px;">
+        Berdasarkan <strong>UU Nomor 6 Tahun 2014 tentang Desa</strong> sebagaimana diubah dengan <strong>UU Nomor 3 Tahun 2024</strong> dan <strong>Permendagri Nomor 110 Tahun 2016</strong>, BPD adalah lembaga yang melaksanakan fungsi pemerintahan yang anggotanya merupakan wakil dari penduduk desa berdasarkan keterwakilan wilayah dan ditetapkan secara demokratis sebagai <strong>mitra sejajar Pemerintah Desa</strong>.
+      </p>
+      <h3>3 Fungsi Utama BPD</h3>
+      <ul class="clean-list">
+        <li>Membahas dan menyepakati Rancangan Peraturan Desa bersama Kepala Desa;</li>
+        <li>Menampung dan menyalurkan aspirasi masyarakat Desa; dan</li>
+        <li>Melakukan pengawasan kinerja Kepala Desa.</li>
+      </ul>
+      <div class="alert-box">
+        <strong>Ketentuan Jumlah Anggota &amp; Masa Jabatan (Pasal 56 ayat (2) UU Nomor 3 Tahun 2024):</strong><br />
+        &bull; <strong>Jumlah Anggota:</strong> Gasal, paling sedikit <strong>5 (lima) orang</strong> dan paling banyak <strong>9 (sembilan) orang</strong>.<br />
+        &bull; <strong>Masa Jabatan:</strong> <strong>8 (delapan) tahun</strong> terhitung sejak tanggal pengucapan sumpah/janji dan dapat dipilih kembali paling banyak <strong>2 (dua) kali</strong> masa jabatan.
+      </div>
+      <table>
+        <thead>
+          <tr><th style="width:50%;">Hak &amp; Kewajiban Utama Anggota BPD</th><th>Larangan Anggota BPD</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              &bull; Mengajukan usul rancangan Peraturan Desa.<br />
+              &bull; Meminta keterangan kepada Pemerintah Desa.<br />
+              &bull; Memperoleh tunjangan kedudukan, tunjangan kinerja, serta jaminan sosial ketenagakerjaan &amp; kesehatan.<br />
+              &bull; Mempertahankan Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika.<br />
+              &bull; Melaksanakan kehidupan demokrasi yang berkeadilan gender.
+            </td>
+            <td>
+              &bull; Merugikan kepentingan umum dan mendiskriminasikan warga.<br />
+              &bull; Melakukan korupsi, kolusi, nepotisme, serta menerima uang/barang/jasa yang memengaruhi keputusan.<br />
+              &bull; Menyalahgunakan wewenang dan melanggar sumpah/janji jabatan.<br />
+              &bull; <strong>Merangkap jabatan</strong> sebagai Kepala Desa, Perangkat Desa, anggota DPR/DPD/DPRD, atau jabatan lain yang dilarang peraturan.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 5: BAB II -->
+  <section id="bab2" class="tab-content">
+    <div class="card">
+      <h2>Bab II: Fungsi Legislasi (Tata Cara Pembahasan &amp; Penyepakatan Perdes)</h2>
+      <p style="font-size:13.5px;">
+        Jenis produk hukum desa yang dibahas bersama meliputi: <strong>Perdes RPJMDesa, Perdes RKPDesa, Perdes APBDesa, Perdes Perubahan APBDesa, Perdes Pertanggungjawaban Realisasi APBDesa, Perdes Pendirian BUMDesa, Perdes Pungutan Desa, serta Perdes Kewenangan Desa dan SOTK Pemerintah Desa</strong>.
+      </p>
+      <h3>Alur 5 Tahap Pembahasan &amp; Penyepakatan Perdes</h3>
+      <ul class="clean-list">
+        <li><strong>1. Penyusunan Rancangan:</strong> Diprakarsai Pemerintah Desa atau diusulkan BPD (kecuali RPJMDesa, RKPDesa, APBDesa, dan Pertanggungjawaban APBDesa yang wajib diajukan Kepala Desa).</li>
+        <li><strong>2. Penyampaian Draf ke BPD:</strong> Kepala Desa menyampaikan draf Ranperdes secara tertulis kepada Pimpinan BPD sebelum jadwal musyawarah pembahasan.</li>
+        <li><strong>3. Pencermatan Internal BPD:</strong> Bidang terkait mengkaji kesesuaian materi muatan dengan peraturan lebih tinggi serta aspirasi warga.</li>
+        <li><strong>4. Musyawarah Pembahasan Bersama:</strong> BPD mengundang Kepala Desa dan perangkat desa membahas pasal demi pasal dalam rapat terbuka.</li>
+        <li><strong>5. Penandatanganan Kesepakatan Bersama:</strong> Jika mufakat, Pimpinan BPD dan Kepala Desa menandatangani <strong>Berita Acara Kesepakatan Bersama</strong> sebagai dasar penetapan dan pengundangan dalam Lembaran Desa.</li>
+      </ul>
+      <div class="alert-box">
+        <strong>Tenggat Waktu Krusial APBDesa:</strong> Ranperdes tentang APBDesa wajib dibahas dan disepakati bersama antara Kepala Desa dan BPD paling lambat <strong>bulan Oktober</strong> tahun berjalan sebelum tahun anggaran berikutnya dimulai, serta dievaluasi Bupati/Camat sebelum ditetapkan.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: BAB III -->
+  <section id="bab3" class="tab-content">
+    <div class="card">
+      <h2>Bab III: Mekanisme Penjaringan &amp; Penyaluran Aspirasi Masyarakat</h2>
+      <h3>SOP 4 Tahap Pengelolaan Aspirasi Warga</h3>
+      <ul class="clean-list">
+        <li><strong>1. Tahap Penggalian Aspirasi:</strong> Kunjungan lapangan, pertemuan kelompok (nelayan, petani, pemuda, PKK, tokoh adat), atau menerima pengaduan langsung warga di wilayah pemilihan.</li>
+        <li><strong>2. Tahap Pencatatan &amp; Administrasi:</strong> Mencatat seluruh aspirasi secara kronologis ke dalam <strong>Buku Data Aspirasi Masyarakat BPD</strong> (tanggal, nama/alamat pengusul, uraian aspirasi, dan rencana tindak lanjut).</li>
+        <li><strong>3. Tahap Perumusan &amp; Analisis Prioritas:</strong> Rapat internal BPD untuk memilah aspirasi berdasarkan skala prioritas kebutuhan desa, kewenangan desa, dan kesesuaian RPJMDesa.</li>
+        <li><strong>4. Tahap Penyaluran Aspirasi:</strong> Menyalurkan aspirasi secara tertulis maupun lisan kepada Kepala Desa dalam forum Musyawarah Desa (Musdes), Musrenbangdes, atau rapat koordinasi.</li>
+      </ul>
+      <h3>Penyelenggaraan Musyawarah Desa (Musdes) oleh BPD</h3>
+      <p style="font-size:13.5px;">
+        BPD berwenang menyelenggarakan Musdes untuk hal strategis: penyusunan RPJMDesa, RKPDesa, kerja sama desa, rencana investasi, pembentukan BUMDesa, penambahan/pelepasan aset desa, dan kejadian luar biasa. Biaya penyelenggaraan Musdes dibebankan pada APBDesa.
+      </p>
+    </div>
+  </section>
+
+  <!-- TAB 7: BAB IV -->
+  <section id="bab4" class="tab-content">
+    <div class="card">
+      <h2>Bab IV: Daftar Periksa (Checklist) Interaktif Pengawasan Kinerja Kades</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Centang kotak pemantauan di bawah ini untuk menghitung progres pengawasan berkala BPD di desa Anda:</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:7%;">Status</th>
+            <th style="width:23%;">Objek Pengawasan</th>
+            <th>Indikator &amp; Dokumen yang Dicermati</th>
+            <th style="width:16%;">Waktu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox" class="cek-pengawasan" onchange="hitungPengawasan()" /></td>
+            <td><strong>1. Perencanaan Desa</strong></td>
+            <td>Kesesuaian usulan Musdes/Musdus dalam RKPDesa; ketepatan penetapan Perdes RKPDesa (paling lambat akhir September).</td>
+            <td>Triwulan III</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="cek-pengawasan" onchange="hitungPengawasan()" /></td>
+            <td><strong>2. Pelaksanaan APBDesa</strong></td>
+            <td>Kesesuaian realisasi kegiatan fisik/nonfisik dengan RAB APBDesa; pemasangan papan informasi APBDesa; transparansi pengadaan.</td>
+            <td>Semester I &amp; II</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="cek-pengawasan" onchange="hitungPengawasan()" /></td>
+            <td><strong>3. Penyaluran BLT-DD</strong></td>
+            <td>Validitas data KPM hasil Musdesus; ketepatan jumlah dan jadwal penyaluran bantuan kepada warga miskin ekstrem.</td>
+            <td>Setiap Triwulan</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="cek-pengawasan" onchange="hitungPengawasan()" /></td>
+            <td><strong>4. BUMDesa &amp; Aset Desa</strong></td>
+            <td>Penyertaan modal desa, laporan pertanggungjawaban pengurus BUMDesa, serta pencatatan Buku Inventaris Aset Desa.</td>
+            <td>Semester II</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="cek-pengawasan" onchange="hitungPengawasan()" /></td>
+            <td><strong>5. Evaluasi LKPPD Akhir Tahun</strong></td>
+            <td>Pencermatan Laporan Keterangan Penyelenggaraan Pemerintahan Desa (LKPPD) paling lambat 3 bulan setelah akhir tahun anggaran.</td>
+            <td>Januari &ndash; Maret</td>
+          </tr>
+        </tbody>
+      </table>
+      <div id="statusPengawasan" class="alert-box" style="margin-top:12px;">Progres Pengawasan Terlaksana: <strong>0 dari 5 indikator (0%)</strong>.</div>
+      <p style="font-size:13.5px; margin-top:8px;">
+        <strong>Laporan Kinerja BPD:</strong> Wajib disusun secara tertulis setiap akhir tahun anggaran untuk disampaikan kepada Bupati/Wali Kota melalui Camat serta diinformasikan terbuka kepada warga dalam Musyawarah Desa.
+      </p>
+    </div>
+  </section>
+
+  <!-- TAB 8: BAB V -->
+  <section id="bab5" class="tab-content">
+    <div class="card">
+      <h2>Bab V: Templat Baku 10 Buku Administrasi Wajib BPD (Pasal 63 Permendagri 110/2016)</h2>
+      <table>
+        <thead>
+          <tr><th style="width:6%;">No.</th><th style="width:32%;">Nama Buku Administrasi</th><th>Struktur Kolom Baku</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Buku Agenda Surat Keluar BPD</strong></td><td>No. | Tanggal | Nomor &amp; Tgl Surat | Hal dan Isi Singkat | Tujuan Surat</td></tr>
+          <tr><td>2</td><td><strong>Buku Agenda Surat Masuk BPD</strong></td><td>No. | Tgl Terima | Nomor &amp; Tgl Surat | Pengirim | Isi Singkat Surat</td></tr>
+          <tr><td>3</td><td><strong>Buku Ekspedisi BPD</strong></td><td>No. | Tgl Pengiriman | Tgl &amp; Nomor Surat | Isi Singkat Surat | Tujuan &amp; Paraf</td></tr>
+          <tr><td>4</td><td><strong>Buku Data Inventaris BPD</strong></td><td>No. | Jenis Barang/Bangunan | Asal Barang | Keadaan Awal Tahun | Tgl Hapus | Keadaan Akhir</td></tr>
+          <tr><td>5</td><td><strong>Buku Laporan Keuangan BPD</strong></td><td>No. | Tanggal | Uraian Penerimaan/Pengeluaran | Penerimaan (Rp) | Pengeluaran (Rp) | Saldo (Rp)</td></tr>
+          <tr><td>6</td><td><strong>Buku Tamu BPD</strong></td><td>No. | Tanggal | Nama Lengkap | Jabatan/Instansi | Keperluan | Paraf</td></tr>
+          <tr><td>7</td><td><strong>Buku Data Anggota BPD</strong></td><td>No. | Nama Lengkap | L/P | Tempat/Tgl Lahir | Pendidikan | Jabatan BPD | No. &amp; Tgl SK</td></tr>
+          <tr><td>8</td><td><strong>Buku Data Kegiatan BPD</strong></td><td>No. | Tanggal | Jenis Kegiatan | Pelaksana | Hasil Kegiatan</td></tr>
+          <tr><td>9</td><td><strong>Buku Data Aspirasi Masyarakat</strong></td><td>No. | Hari/Tgl | Nama/Lembaga Pengusul | Aspirasi yang Disampaikan | Tindak Lanjut BPD</td></tr>
+          <tr><td>10</td><td><strong>Buku Daftar Hadir Rapat BPD</strong></td><td>No. | Nama | Jabatan/Unsur | Tanda Tangan | Keterangan</td></tr>
+        </tbody>
+      </table>
+      <div class="alert-box">
+        <strong>Kelengkapan Rapat Wajib:</strong> Selain 10 buku di atas, setiap rapat BPD wajib dilengkapi dengan <strong>Buku Notulen Rapat BPD</strong> serta <strong>Buku Keputusan BPD</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 9: BAB VI -->
+  <section id="bab6" class="tab-content">
+    <div class="card">
+      <h2>Bab VI: Generator Cepat Keputusan BPD (Siap Salin &amp; Unduh Word .doc)</h2>
+      <div class="form-grid">
+        <div><label>Nama Desa</label><input type="text" id="gDesa" value="TELAGA" oninput="updateKeputusan()" /></div>
+        <div><label>Nama Kecamatan</label><input type="text" id="gKec" value="SIANTAN SELATAN" oninput="updateKeputusan()" /></div>
+        <div><label>Nama Kabupaten</label><input type="text" id="gKab" value="KEPULAUAN ANAMBAS" oninput="updateKeputusan()" /></div>
+        <div><label>Nomor Keputusan</label><input type="text" id="gNomor" value="01" oninput="updateKeputusan()" /></div>
+        <div><label>Tanggal Penetapan</label><input type="text" id="gTgl" value="21 Desember 2026" oninput="updateKeputusan()" /></div>
+        <div><label>Nama Ketua BPD</label><input type="text" id="gKetua" value="KETUA BPD" oninput="updateKeputusan()" /></div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Tentang / Judul Keputusan</label>
+        <input type="text" id="gTentang" value="PERSETUJUAN PENYEPAKATAN RANCANGAN PERATURAN DESA TENTANG ANGGARAN PENDAPATAN DAN BELANJA DESA TAHUN ANGGARAN 2027" oninput="updateKeputusan()" />
+      </div>
+      <button class="btn-action" onclick="salinKeputusan()">Salin Naskah Keputusan BPD</button>
+      <button class="btn-action green" onclick="unduhWordKeputusan()">Unduh Langsung File Word (.doc)</button>
+      <pre id="hasilKeputusan" class="output-doc"></pre>
+    </div>
+  </section>
+
+  <!-- TAB 10: DATA DESA & PURNA TUGAS -->
+  <section id="datadesa" class="tab-content">
+    <div class="card">
+      <h2>Rekapitulasi Aparatur Desa &amp; Proyeksi Purna Tugas Kades Tahun 2027</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Kabupaten</th>
+            <th>Kecamatan</th>
+            <th>Jumlah Desa / Kades</th>
+            <th>Jumlah Perangkat Desa</th>
+            <th>Total Aparatur</th>
+            <th>Kades Purna Tugas 2027</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Kabupaten Lingga</strong></td><td>13</td><td>75</td><td>609</td><td>684</td><td>0</td></tr>
+          <tr><td>2</td><td><strong>Kabupaten Natuna</strong></td><td>17</td><td>70</td><td>713</td><td>783</td><td><strong>31</strong> (SK 23 Des 2019)</td></tr>
+          <tr><td>3</td><td><strong>Kabupaten Karimun</strong></td><td>12</td><td>42</td><td>455</td><td>497</td><td>0</td></tr>
+          <tr><td>4</td><td><strong>Kabupaten Kepulauan Anambas</strong></td><td>10</td><td>52</td><td>523</td><td>575</td><td>0</td></tr>
+          <tr><td>5</td><td><strong>Kabupaten Bintan</strong></td><td>9</td><td>36</td><td>317</td><td>353</td><td>0</td></tr>
+          <tr style="font-weight:700; background:#eff4fa;"><td colspan="2">TOTAL PROVINSI KEPULAUAN RIAU</td><td>61</td><td>275</td><td>2.617</td><td>2.892</td><td>31 Kades</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 11: SURVEI IKM -->
+  <section id="ikm" class="tab-content">
+    <div class="card">
+      <h2>Evaluasi &amp; Simulasi Survei Kepuasan Pengguna (IKM)</h2>
+      <div class="alert-box">
+        <strong>Hasil Rekapitulasi Uji Coba (45 Responden BPD di 5 Kabupaten):</strong> Nilai IKM Konversi mencapai <strong>91,60</strong> dengan Kategori Mutu Pelayanan <strong>A (Sangat Baik)</strong>.
+      </div>
+      <div class="form-grid">
+        <div>
+          <label>U1. Kesesuaian Regulasi (UU 3/2024)</label>
+          <select id="u1"><option value="4">4 - Sangat Baik</option><option value="3">3 - Baik</option><option value="2">2 - Kurang</option></select>
+        </div>
+        <div>
+          <label>U2. Kejelasan Prosedur Perdes &amp; Aspirasi</label>
+          <select id="u2"><option value="4">4 - Sangat Baik</option><option value="3">3 - Baik</option><option value="2">2 - Kurang</option></select>
+        </div>
+        <div>
+          <label>U3. Kemudahan Unduh 1x via QR Code</label>
+          <select id="u3"><option value="4">4 - Sangat Baik</option><option value="3">3 - Baik</option><option value="2">2 - Kurang</option></select>
+        </div>
+        <div>
+          <label>U4. Kelengkapan Templat 10 Buku Wajib</label>
+          <select id="u4"><option value="4">4 - Sangat Baik</option><option value="3">3 - Baik</option><option value="2">2 - Kurang</option></select>
+        </div>
+      </div>
+      <button class="btn-action" onclick="hitungIKM()">Hitung Skor Konversi IKM</button>
+      <div id="hasilIKM" class="alert-box" style="display:none; margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 12: PUSAT LAPORAN & SOP -->
+  <section id="dokumen" class="tab-content">
+    <div class="card">
+      <h2>Pusat Dokumen, SOP, Peta Proses Bisnis &amp; Laporan Fasilitasi</h2>
+      <p style="font-size:13.5px; margin-bottom:10px;">
+        Seluruh berkas pendukung inovasi dan laporan fasilitasi pemerintahan desa terhimpun dalam repositori resmi <strong>PORTAL SI-SAKU</strong>:
+      </p>
+      <ul class="clean-list">
+        <li><strong>Buku Saku Digital &amp; Cetak SI-SAKU BPD KEPRI (Ukuran A5)</strong> &mdash; Bab I hingga Bab VI.</li>
+        <li><strong>Paket Templat Siap Sunting (.docx / .xlsx)</strong> &mdash; 10 Buku Administrasi Wajib BPD, Keputusan BPD, dan Berita Acara.</li>
+        <li><strong>Proposal Inovasi Daerah, Tata Kelola Hibrida &amp; Matriks 22 Indikator IID.</strong></li>
+        <li><strong>Standar Operasional Prosedur (SOP) &amp; Bagan Alur Lintas Pelaku (Swimlane Flowchart).</strong></li>
+        <li><strong>Peta Proses Bisnis (Probis) End-to-End, Rencana Tindak Lanjut (RKTL) &amp; Langkah Monev.</strong></li>
+        <li><strong>Rekapitulasi Survei Kepuasan Pengguna (IKM 91,60 / Mutu A) &amp; Dokumen Replikasi.</strong></li>
+      </ul>
+      <a class="btn-link" href="https://drive.google.com/drive/folders/1DWKXjRw6xQs1zNo_TdWXpsukdEH9I14m?usp=sharing" target="_blank" rel="noopener" style="margin-top:8px;">Buka Seluruh Berkas di Google Drive &#8599;</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Dinas Pemberdayaan Masyarakat dan Desa, Kependudukan dan Pencatatan Sipil Provinsi Kepulauan Riau &bull; Tanjungpinang (2026)<br />
+  Portal Website: <a href="https://setiawantri1972.github.io/SI-SAKU-BPD-KEPRI/" target="_blank" rel="noopener">https://setiawantri1972.github.io/SI-SAKU-BPD-KEPRI/</a> &bull; Repositori: <a href="https://drive.google.com/drive/folders/1DWKXjRw6xQs1zNo_TdWXpsukdEH9I14m?usp=sharing" target="_blank" rel="noopener">PORTAL SI-SAKU Google Drive</a>
+</footer>
+
+<script>
+  // Pure offline JavaScript QR Code Generator (SVG, Error Correction Level M, Byte mode)
+  const QRGen = (function() {
+    const EXP = new Array(512), LOG = new Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      EXP[i] = x; LOG[x] = i;
+      x <<= 1; if (x & 256) x ^= 285;
+    }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+    function polyMul(p, q) {
+      const r = new Array(p.length + q.length - 1).fill(0);
+      for (let i = 0; i < p.length; i++)
+        for (let j = 0; j < q.length; j++)
+          r[i + j] ^= EXP[(LOG[p[i]] + LOG[q[j]]) % 255];
+      return r;
+    }
+    function genPoly(n) {
+      let p = [1];
+      for (let i = 0; i < n; i++) p = polyMul(p, [1, EXP[i]]);
+      return p;
+    }
+    function rsEncode(data, ecLen) {
+      const g = genPoly(ecLen);
+      const res = data.concat(new Array(ecLen).fill(0));
+      for (let i = 0; i < data.length; i++) {
+        const c = res[i];
+        if (c !== 0)
+          for (let j = 0; j < g.length; j++)
+            res[i + j] ^= EXP[(LOG[g[j]] + LOG[c]) % 255];
+      }
+      return res.slice(data.length);
+    }
+
+    // Version table for Byte mode Level L (supports up to 154 chars at V7)
+    const VTABLE = [
+      null,
+      {sz:21, tot:26, dc:19, ec:7, bl:[19], align:[]},
+      {sz:25, tot:44, dc:34, ec:10, bl:[34], align:[6,18]},
+      {sz:29, tot:70, dc:55, ec:15, bl:[55], align:[6,22]},
+      {sz:33, tot:100, dc:80, ec:20, bl:[80], align:[6,26]},
+      {sz:37, tot:134, dc:108, ec:26, bl:[108], align:[6,30]},
+      {sz:41, tot:172, dc:136, ec:18, bl:[68,68], align:[6,34]},
+      {sz:45, tot:196, dc:156, ec:20, bl:[78,78], align:[6,22,38]}
+    ];
+
+    function makeSVG(text, color) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      let ver = 1;
+      for (let v = 1; v < VTABLE.length; v++) {
+        if (bytes.length + 2 <= VTABLE[v].dc) { ver = v; break; }
+      }
+      const spec = VTABLE[ver];
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(4, 4); // Byte mode
+      pushBits(bytes.length, 8);
+      bytes.forEach(b => pushBits(b, 8));
+      pushBits(0, Math.min(4, spec.dc * 8 - bits.length));
+      while (bits.length % 8 !== 0) bits.push(0);
+      const padBytes = [0xec, 0x11];
+      let pi = 0;
+      while (bits.length < spec.dc * 8) { pushBits(padBytes[pi++ % 2], 8); }
+
+      const cw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0;
+        for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        cw.push(b);
+      }
+
+      const dataBlocks = [], ecBlocks = [];
+      let offset = 0;
+      spec.bl.forEach(blen => {
+        const sub = cw.slice(offset, offset + blen);
+        offset += blen;
+        dataBlocks.push(sub);
+        ecBlocks.push(rsEncode(sub, spec.ec));
+      });
+
+      const finalCw = [];
+      const maxD = Math.max(...dataBlocks.map(b => b.length));
+      for (let i = 0; i < maxD; i++) dataBlocks.forEach(b => { if (i < b.length) finalCw.push(b[i]); });
+      for (let i = 0; i < spec.ec; i++) ecBlocks.forEach(b => finalCw.push(b[i]));
+
+      const N = spec.sz;
+      const grid = Array.from({length: N}, () => new Array(N).fill(null));
+      const func = Array.from({length: N}, () => new Array(N).fill(false));
+
+      function setMod(r, c, v, isFunc = true) {
+        if (r >= 0 && r < N && c >= 0 && c < N) { grid[r][c] = v ? 1 : 0; if (isFunc) func[r][c] = true; }
+      }
+      function drawFinder(r, c) {
+        for (let dr = -1; dr <= 7; dr++)
+          for (let dc = -1; dc <= 7; dc++) {
+            const in7 = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const on = in7 && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            setMod(r + dr, c + dc, on);
+          }
+      }
+      drawFinder(0, 0); drawFinder(0, N - 7); drawFinder(N - 7, 0);
+
+      for (let i = 8; i < N - 8; i++) {
+        setMod(6, i, i % 2 === 0);
+        setMod(i, 6, i % 2 === 0);
+      }
+
+      const ap = spec.align;
+      for (let i = 0; i < ap.length; i++) {
+        for (let j = 0; j < ap.length; j++) {
+          if ((i === 0 && j === 0) || (i === 0 && j === ap.length - 1) || (i === ap.length - 1 && j === 0)) continue;
+          const cr = ap[i], cc = ap[j];
+          for (let dr = -2; dr <= 2; dr++)
+            for (let dc = -2; dc <= 2; dc++)
+              setMod(cr + dr, cc + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+        }
+      }
+
+      // Reserve format info
+      for (let i = 0; i < 9; i++) { if (i !== 6) { func[8][i] = true; func[i][8] = true; } }
+      for (let i = 0; i < 8; i++) { func[8][N - 1 - i] = true; func[N - 1 - i][8] = true; }
+      setMod(N - 8, 8, 1);
+
+      const allBits = [];
+      finalCw.forEach(b => { for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1); });
+
+      let bi = 0, dir = -1;
+      for (let col = N - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < N; step++) {
+          const r = dir === -1 ? N - 1 - step : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = col - dx;
+            if (!func[r][c]) {
+              const bit = bi < allBits.length ? allBits[bi++] : 0;
+              const mask = ((r + c) % 2 === 0) ? 1 : 0;
+              grid[r][c] = bit ^ mask;
+            }
+          }
+        }
+        dir = -dir;
+      }
+
+      // Format bits for Level L (01), Mask 0 (000) -> 0x77c4
+      const fmt = 0x77c4;
+      for (let i = 0; i < 15; i++) {
+        const bit = (fmt >> i) & 1;
+        if (i < 6) grid[i][8] = bit;
+        else if (i < 8) grid[i + 1][8] = bit;
+        else grid[N - 15 + i][8] = bit;
+
+        if (i < 8) grid[8][N - 1 - i] = bit;
+        else if (i < 9) grid[8][15 - i] = bit;
+        else grid[8][14 - i] = bit;
+      }
+
+      let rects = '';
+      for (let r = 0; r < N; r++)
+        for (let c = 0; c < N; c++)
+          if (grid[r][c] === 1) rects += `<rect x="${c}" y="${r}" width="1" height="1"/>`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges" fill="${color}">${rects}</svg>`;
+    }
+    return { makeSVG };
+  })();
+
+  document.getElementById('qrWebBox').innerHTML = QRGen.makeSVG("https://setiawantri1972.github.io/SI-SAKU-BPD-KEPRI/", "#0b5345");
+  document.getElementById('qrDriveBox').innerHTML = QRGen.makeSVG("https://drive.google.com/drive/folders/1DWKXjRw6xQs1zNo_TdWXpsukdEH9I14m?usp=sharing", "#0f294a");
+
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function filterIndikator() {
+    const q = document.getElementById('searchIndikator').value.toLowerCase();
+    const rows = document.querySelectorAll('#tabelIndikator tbody tr');
+    rows.forEach(r => {
+      r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+
+  function hitungPengawasan() {
+    const boxes = document.querySelectorAll('.cek-pengawasan');
+    let checked = 0;
+    boxes.forEach(b => { if (b.checked) checked++; });
+    const pct = Math.round((checked / boxes.length) * 100);
+    document.getElementById('statusPengawasan').innerHTML =
+      `Progres Pengawasan Terlaksana: <strong>${checked} dari ${boxes.length} indikator (${pct}%)</strong>.`;
+  }
+
+  function updateKeputusan() {
+    const desa = document.getElementById('gDesa').value.toUpperCase();
+    const kec = document.getElementById('gKec').value.toUpperCase();
+    const kab = document.getElementById('gKab').value.toUpperCase();
+    const nomor = document.getElementById('gNomor').value;
+    const tgl = document.getElementById('gTgl').value;
+    const ketua = document.getElementById('gKetua').value.toUpperCase();
+    const tentang = document.getElementById('gTentang').value.toUpperCase();
+
+    const teks = `BADAN PERMUSYAWARATAN DESA (BPD) DESA ${desa}
+KECAMATAN ${kec} KABUPATEN ${kab}
+
+KEPUTUSAN BADAN PERMUSYAWARATAN DESA
+NOMOR ${nomor} TAHUN 2026
+
+TENTANG
+${tentang}
+
+BADAN PERMUSYAWARATAN DESA ${desa},
+
+Menimbang : a. bahwa untuk kelancaran penyelenggaraan pemerintahan dan pembangunan di Desa ${desa}, perlu menetapkan keputusan Badan Permusyawaratan Desa;
+            b. bahwa berdasarkan pertimbangan sebagaimana dimaksud pada huruf a, perlu menetapkan Keputusan Badan Permusyawaratan Desa tentang ${tentang};
+
+Mengingat : 1. Undang-Undang Nomor 6 Tahun 2014 tentang Desa sebagaimana telah diubah dengan Undang-Undang Nomor 3 Tahun 2024;
+            2. Peraturan Menteri Dalam Negeri Nomor 110 Tahun 2016 tentang Badan Permusyawaratan Desa;
+
+MEMUTUSKAN:
+Menetapkan :
+KESATU     : Menyetujui dan menetapkan ${tentang};
+KEDUA      : Keputusan ini mulai berlaku pada tanggal ditetapkan.
+
+Ditetapkan di ${desa}
+pada tanggal ${tgl}
+
+KETUA BADAN PERMUSYAWARATAN DESA,
+
+
+(${ketua})`;
+    document.getElementById('hasilKeputusan').textContent = teks;
+  }
+
+  function salinKeputusan() {
+    const teks = document.getElementById('hasilKeputusan').textContent;
+    navigator.clipboard.writeText(teks).then(() => {
+      alert('Naskah Keputusan BPD berhasil disalin ke clipboard!');
+    });
+  }
+
+  function unduhWordKeputusan() {
+    const teks = document.getElementById('hasilKeputusan').textContent.replace(/\n/g, '<br/>');
+    const html = `<html><head><meta charset='utf-8'></head><body style="font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5;">${teks}</body></html>`;
+    const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'Keputusan_BPD_2026.doc';
+    link.click();
+  }
+
+  function hitungIKM() {
+    const vals = ['u1','u2','u3','u4'].map(id => Number(document.getElementById(id).value));
+    const avg = vals.reduce((a,b) => a+b, 0) / vals.length;
+    const konversi = (avg * 25).toFixed(2);
+    const mutu = konversi >= 88.31 ? 'A (Sangat Baik)' : (konversi >= 76.61 ? 'B (Baik)' : 'C (Kurang Baik)');
+    const box = document.getElementById('hasilIKM');
+    box.style.display = 'block';
+    box.innerHTML = `Skor Rata-Rata: <strong>${avg.toFixed(2)}</strong> &bull; Nilai IKM Konversi: <strong>${konversi}</strong> &bull; Mutu Pelayanan: <strong>${mutu}</strong>`;
+  }
+
+  updateKeputusan();
+</script>
+</body>
+</html>
